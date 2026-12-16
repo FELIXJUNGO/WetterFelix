@@ -9,7 +9,7 @@ serverless_language: ''
 refresh_interval_floor: ''
 polling_url: |-
   https://app-prod-ws.meteoswiss-app.ch/v3/forecast?plz={{ user_location }}00&graph_startLowResolution=true&warning=true
-  https://measurement-api.slf.ch/public/api/study-plot/station/2ST0/measurements?period_in_days=7
+  https://measurement-api.slf.ch/public/api/study-plot/station/{{ slf_station }}/measurements?period_in_days=7
 polling_headers: ''
 polling_body: ''
 id: 571900
@@ -39,6 +39,14 @@ custom_fields:
   description: Choose a location
   help_text: Name to display
   required: true
+- keyname: slf_station
+  field_type: select
+  name: SLF snow station
+  description: Manual SLF station for the snow values
+  options:
+  - Juf (5JU0): 5JU0
+  - Station 2ST0: 2ST0
+  default: 5JU0
 - keyname: language
   name: Language
   description: used for labels and current condition text
