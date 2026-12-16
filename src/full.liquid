@@ -1,7 +1,7 @@
   <div class="layout" style="width: 100%; height: 100%;">
           <div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
             <!-- Top: Weather Overview and Forecast -->
-            <div style="flex: 0 0 auto; display: flex; gap: 48px; margin-bottom: 16px; align-items: flex-start; padding: 0 24px; width: 100%;">
+            <div style="flex: 0 0 auto; display: flex; gap: 24px; margin-bottom: 16px; align-items: flex-start; padding: 0 24px; width: 100%;">
               <!-- Current Weather -->
               <div style="flex: 0 0 auto; min-width: 200px;">
                 <div style="display: flex; align-items: center; gap: 16px;">
@@ -16,17 +16,17 @@
                 </div>
               </div>
               
-              <!-- 5-Day Forecast -->
-              <div style="flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; align-items: center; justify-content: space-evenly; width: 100%;">
-                {% for i in (0..4) %}
-                {% assign forecast = regionForecast[i] %}
+              <!-- 8-Day Forecast -->
+              <div style="flex: 1; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; align-items: center;">
+                {% for forecast in regionForecast limit: 8 %}
                 {% assign forecast_icon_id = forecast.iconDayV2 | append: "" %}
                 {% assign forecast_icon_data = mapping[forecast_icon_id] %}
                 {% assign date = forecast.dayDate | date: "%a" %}
                 <div style="display: flex; flex-direction: column; align-items: center;">
                   <div class="label" style="font-weight: 600; margin-bottom: 6px;">{{ date | capitalize }}</div>
                   <img src="https://usetrmnl.com/images/plugins/weather/wi-{{ forecast_icon_data.icon | default: "cloud" }}.svg" style="width: 40px; height: 40px; margin-bottom: 6px;" alt="{{ forecast_icon_data.de | default: "Wetter nicht verfügbar" }}"/>
-                  <div class="label label--small" style="font-weight: 600;">{{ forecast.temperatureMin }}° | {{ forecast.temperatureMax }}°</div>
+                  <div class="label" style="font-weight: 600;">{{ forecast.temperatureMax }}°</div>
+                  <div class="label label--small">{{ forecast.temperatureMin }}°</div>
                 </div>
                 {% endfor %}
               </div>
