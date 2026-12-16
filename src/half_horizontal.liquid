@@ -25,7 +25,7 @@
         </div>
       </div>
 
-      <!-- Bottom: 24-hour chart, fills the remaining height -->
+      <!-- Bottom: 12-hour chart, fills the remaining height -->
       <div style="flex: 1 1 0; min-height: 0; width: 100%;">
         <div id="weather-chart" style="width: 100%; height: 100%;"></div>
       </div>
@@ -34,47 +34,27 @@
 
   {{ title_bar }}
     <script type="text/javascript">
-      // Calculate proper chart start time (at least 3 hours in the past)
+      // Start at the full hour of the last refresh
       var graphDataStart = {{ graph.start }};
-      var currentTime = {{ currentWeather.time }};
-      
-      // Work with local time
-      var currentDate = new Date(currentTime);
-      var currentHour = currentDate.getHours();
-      
-      // Find the last hour divisible by 3 that is at least 3 hours in the past
-      var chartStartHour = Math.floor(currentHour / 3) * 3;
-      
-      // If current hour is divisible by 3, go back one 3-hour block to ensure we're at least 3 hours in the past
-      if (currentHour % 3 === 0) {
-        chartStartHour = Math.max(0, chartStartHour - 3);
-      }
-      
-      // Create chart start time with that hour
-      var chartStartDate = new Date(currentDate);
-      chartStartDate.setHours(chartStartHour, 0, 0, 0);
-      var chartStartTime = chartStartDate.getTime();
-      
-      // Calculate offset from graph data start
-      var dataOffsetHours = Math.floor((chartStartTime - graphDataStart) / (1000 * 60 * 60));
-      
-      // Calculate how many hours since chart start
-      var hoursSinceChartStart = (currentTime - chartStartTime) / (1000 * 60 * 60);
+      var refreshTime = {{ trmnl.system.timestamp_utc }} * 1000;
+      var utcOffsetMs = {{ trmnl.user.utc_offset }} * 1000;
+      var chartStartTime = Math.floor(refreshTime / 3600000) * 3600000;
+      var dataOffsetHours = Math.floor((chartStartTime - graphDataStart) / 3600000);
       
       // All graph data from JSON
       var allTempData = [{% for i in (0..190) %}{% if i < graph.temperatureMean1h.size %}{{ graph.temperatureMean1h[i] | round: 1 }}{% unless forloop.last %},{% endunless %}{% endif %}{% endfor %}];
       var allPrecipData = [{% for i in (0..190) %}{% if i < graph.precipitationMean1h.size %}{{ graph.precipitationMean1h[i] | round: 1 }}{% unless forloop.last %},{% endunless %}{% endif %}{% endfor %}];
       
-      // Extract 24 hours of data starting from our calculated offset
+      // Extract 12 hours of data starting from our calculated offset
       var temperatureData = [];
       var precipitationData = [];
       
-      for (var i = 0; i < 24; i++) {
+      for (var i = 0; i < 12; i++) {
         var dataIndex = dataOffsetHours + i;
         if (dataIndex >= 0 && dataIndex < allTempData.length) {
-          var time = new Date(chartStartTime + (i * 60 * 60 * 1000));
-          var hours = String(time.getHours()).padStart(2, '0');
-          var minutes = String(time.getMinutes()).padStart(2, '0');
+          var time = new Date(chartStartTime + (i * 60 * 60 * 1000) + utcOffsetMs);
+          var hours = String(time.getUTCHours()).padStart(2, '0');
+          var minutes = String(time.getUTCMinutes()).padStart(2, '0');
           var timeStr = hours + ':' + minutes;
           
           temperatureData.push([timeStr, allTempData[dataIndex]]);
@@ -156,7 +136,7 @@
           ],
           xAxis: {
             type: "category",
-            tickInterval: 6,
+            tickInterval: 2,
             labels: { 
               style: { fontSize: "14px", color: "#000000", fontWeight: "bold" },
               y: 16
@@ -166,20 +146,7 @@
             tickWidth: 0,
             gridLineWidth: 2,
             gridLineColor: "#000000",
-            title: { text: null },
-            plotBands: [
-              {
-                from: -0.5,
-                to: Math.max(0, hoursSinceChartStart - 0.5),
-                color: {
-                  pattern: {
-                    image: "https://usetrmnl.com/images/grayscale/gray-5.png",
-                    width: 12,
-                    height: 12
-                  }
-                }
-              }
-            ]
+            title: { text: null }
           },
           credits: { enabled: false }
         });
