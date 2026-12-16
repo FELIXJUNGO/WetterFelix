@@ -10,7 +10,9 @@ refresh_interval_floor: ''
 polling_url: ''
 polling_headers: ''
 polling_body: ''
-id: 224480
+id: 571900
+oauth_enabled: 'false'
+oauth_pkce_enabled: 'no'
 custom_fields:
 - keyname: doesnt_matter
   name: About This Plugin
@@ -46,4 +48,5 @@ custom_fields:
   - Italiano: it
   default: en
 name: MeteoSwiss
+description:
 refresh_interval: 15
