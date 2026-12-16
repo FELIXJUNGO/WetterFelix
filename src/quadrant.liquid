@@ -24,17 +24,30 @@
 
       <div class="divider"></div>
 
-      <!-- Snow -->
-      <div style="display: flex; width: 100%; text-align: center;">
-        <div style="flex: 1;">
-          <div class="label label--small">Snow depth (modelled)</div>
-          <div class="value">{% if snow.snow_depth != nil %}{{ snow.snow_depth | times: 100 | round }} cm{% else %}–{% endif %}</div>
+      <!-- Snow: SLF study plot 2ST0 (second polling URL) -->
+      {% assign rows = IDX_1.data | sort: "measure_date" %}
+      {% assign latest = rows | last %}
+      {% assign latest_s = latest.measure_date | date: "%s" | plus: 0 %}
+      {% assign new3 = 0 %}
+      {% assign new7 = 0 %}
+      {% for row in rows %}
+        {% assign row_s = row.measure_date | date: "%s" | plus: 0 %}
+        {% assign age = latest_s | minus: row_s %}
+        {% if age < 216000 %}{% assign new3 = new3 | plus: row.HN_1D %}{% endif %}
+        {% if age < 561600 %}{% assign new7 = new7 | plus: row.HN_1D %}{% endif %}
+      {% endfor %}
+      <div style="display: flex; gap: 16px; align-items: center; width: 100%;">
+        <div style="flex: 1; text-align: center;">
+          <div class="label label--small">Schneehöhe</div>
+          <div class="value">{% if latest.HS != nil %}{{ latest.HS | round }} cm{% else %}–{% endif %}</div>
         </div>
-        <div style="flex: 1;">
-          <div class="label label--small">Snow line</div>
-          <div class="value">{% if snow.snowfall_height != nil %}{{ snow.snowfall_height | round }} m{% else %}–{% endif %}</div>
+        <div style="flex: 1.4;">
+          <div class="label label--small" style="display: flex; justify-content: space-between;"><span>Neuschnee 24h</span><b>{% if latest.HN_1D != nil %}{{ latest.HN_1D | round }} cm{% else %}–{% endif %}</b></div>
+          <div class="label label--small" style="display: flex; justify-content: space-between;"><span>letzte 3 Tage</span><b>{% if latest %}{{ new3 | round }} cm{% else %}–{% endif %}</b></div>
+          <div class="label label--small" style="display: flex; justify-content: space-between;"><span>letzte 7 Tage</span><b>{% if latest %}{{ new7 | round }} cm{% else %}–{% endif %}</b></div>
         </div>
       </div>
+      <div class="label label--small" style="text-align: center;">SLF, www.slf.ch{% if latest %} · {{ latest.measure_date | date: "%d.%m." }}{% endif %}</div>
     </div>
   </div>
 

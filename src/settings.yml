@@ -6,8 +6,10 @@ static_data: ''
 polling_verb: get
 framework_version: 2.3.7
 serverless_language: ''
-refresh_interval_floor: '5'
-polling_url: "https://app-prod-ws.meteoswiss-app.ch/v3/forecast?plz={{ user_location }}00&graph_startLowResolution=true&warning=true\r\nhttps://api.open-meteo.com/v1/forecast?latitude={{ latitude }}&longitude={{ longitude }}&current=snow_depth,snowfall_height&models=meteoswiss_icon_seamless&timezone=Europe%2FZurich"
+refresh_interval_floor: ''
+polling_url: |-
+  https://app-prod-ws.meteoswiss-app.ch/v3/forecast?plz={{ user_location }}00&graph_startLowResolution=true&warning=true
+  https://measurement-api.slf.ch/public/api/study-plot/station/2ST0/measurements?period_in_days=7
 polling_headers: ''
 polling_body: ''
 id: 571900
@@ -36,20 +38,6 @@ custom_fields:
   default: Zermatt
   description: Choose a location
   help_text: Name to display
-  required: true
-- keyname: latitude
-  field_type: string
-  name: Latitude
-  default: '46.02'
-  placeholder: '46.02'
-  description: Latitude of the destination, for snow data
-  required: true
-- keyname: longitude
-  field_type: string
-  name: Longitude
-  default: '7.75'
-  placeholder: '7.75'
-  description: Longitude of the destination, for snow data
   required: true
 - keyname: language
   name: Language
