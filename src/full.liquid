@@ -1,14 +1,14 @@
   <div class="layout" style="width: 100%; height: 100%;">
           <div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
             <!-- Top: Weather Overview and Forecast -->
-            <div style="flex: 0 0 auto; display: flex; gap: 48px; margin-bottom: 16px; align-items: flex-start; padding: 0 24px; width: 100%;">
+            <div style="flex: 0 0 auto; display: flex; gap: 24px; margin-bottom: 16px; align-items: flex-start; padding: 0 24px; width: 100%;">
               <!-- Current Weather -->
-              <div style="flex: 0 0 auto; min-width: 200px;">
-                <div style="display: flex; align-items: center; gap: 16px;">
+              <div style="flex: 0 0 auto; min-width: 190px;">
+                <div style="display: flex; align-items: center; gap: 14px;">
                   {% assign current_icon_id = currentWeather.iconV2 | append: "" %}
                   {% assign icon_data = mapping[current_icon_id] %}
                   {% assign lang = trmnl.plugin_settings.custom_fields_values.language | default: "en" %}
-                  <img src="https://usetrmnl.com/images/plugins/weather/wi-{{ icon_data.icon | default: "cloud" }}.svg" style="width: 70px; height: 70px;" alt="{{ icon_data[lang] | default: "Weather unavailable" }}"/>
+                  <img src="https://usetrmnl.com{{ icon_data.icon | default: "cloud" }}.svg" style="width: 70px; height: 70px;" alt="{{ icon_data[lang] | default: "Weather unavailable" }}"/>
                   <div>
                     <div class="value value--large" style="font-size: 48px;">{{ currentWeather.temperature | round: 1 }}°C</div>
                     <div class="label label--medium">{{ icon_data[lang] | default: "Weather unavailable" | replace: ", ", ",<br>" }}</div>
@@ -16,17 +16,17 @@
                 </div>
               </div>
               
-              <!-- 5-Day Forecast -->
-              <div style="flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; align-items: center; justify-content: space-evenly; width: 100%;">
-                {% for i in (0..4) %}
+              <!-- 8-Day Forecast -->
+              <div style="flex: 1; display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; align-items: center; justify-content: space-evenly; width: 100%;">
+                {% for i in (0..7) %}
                 {% assign forecast = regionForecast[i] %}
                 {% assign forecast_icon_id = forecast.iconDayV2 | append: "" %}
                 {% assign forecast_icon_data = mapping[forecast_icon_id] %}
                 {% assign date = forecast.dayDate | date: "%a" %}
                 <div style="display: flex; flex-direction: column; align-items: center;">
                   <div class="label" style="font-weight: 600; margin-bottom: 6px;">{{ date | capitalize }}</div>
-                  <img src="https://usetrmnl.com/images/plugins/weather/wi-{{ forecast_icon_data.icon | default: "cloud" }}.svg" style="width: 40px; height: 40px; margin-bottom: 6px;" alt="{{ forecast_icon_data.de | default: "Wetter nicht verfügbar" }}"/>
-                  <div class="label label--small" style="font-weight: 600;">{{ forecast.temperatureMin }}° | {{ forecast.temperatureMax }}°</div>
+                  <img src="https://usetrmnl.com{{ forecast_icon_data.icon | default: "cloud" }}.svg" style="width: 36px; height: 36px; margin-bottom: 6px;" alt="{{ forecast_icon_data.de | default: "Wetter nicht verfügbar" }}"/>
+                  <div class="label label--small" style="font-weight: 600; white-space: nowrap;">{{ forecast.temperatureMin }}°|{{ forecast.temperatureMax }}°</div>
                 </div>
                 {% endfor %}
               </div>
@@ -98,7 +98,7 @@
             type: "column",
             height: 280,
             animation: false,
-            spacing: [34, 10, 60, 10],
+            spacing:,
             backgroundColor: "transparent"
           },
           title: { text: null },
@@ -119,7 +119,7 @@
               type: "column",
               color: {
                 pattern: {
-                  image: "https://usetrmnl.com/images/grayscale/gray-3.png",
+                  image: "https://usetrmnl.com",
                   width: 12,
                   height: 12
                 }
@@ -183,7 +183,7 @@
                 to: Math.max(0, hoursSinceChartStart - 0.5),
                 color: {
                   pattern: {
-                    image: "https://usetrmnl.com/images/grayscale/gray-5.png",
+                    image: "https://usetrmnl.com",
                     width: 12,
                     height: 12
                   }
@@ -211,7 +211,7 @@
           var temp = temperatureData[i][1];
           var precip = precipitationData[i][1];
           var slug = pickIcon(t, temp, precip);
-          var url = "https://usetrmnl.com/images/plugins/weather/" + slug + ".svg";
+          var url = "https://usetrmnl.com" + slug + ".svg";
           var x = axis.toPixels(i) - iconSize / 2;
           chart.renderer.image(url, x, topY, iconSize, iconSize).add();
         }
