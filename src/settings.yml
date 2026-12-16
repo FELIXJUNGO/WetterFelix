@@ -8,7 +8,9 @@ framework_version: 2.3.7
 polling_url: https://app-prod-ws.meteoswiss-app.ch/v3/forecast?plz={{ user_location }}00&graph_startLowResolution=true&warning=true
 polling_headers: ''
 polling_body: ''
-id: 224480
+id: 571900
+oauth_enabled: 'false'
+oauth_pkce_enabled: 'no'
 custom_fields:
 - keyname: doesnt_matter
   name: About This Plugin
@@ -44,4 +46,5 @@ custom_fields:
   - Italiano: it
   default: en
 name: MeteoSwiss
+description:
 refresh_interval: 15
