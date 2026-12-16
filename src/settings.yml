@@ -7,9 +7,7 @@ polling_verb: get
 framework_version: 2.3.7
 serverless_language: ''
 refresh_interval_floor: ''
-polling_url: |-
-  https://app-prod-ws.meteoswiss-app.ch/v3/forecast?plz={{ user_location }}00&graph_startLowResolution=true&warning=true
-  https://api.open-meteo.com/v1/forecast?latitude={{ latitude }}&longitude={{ longitude }}&current=snow_depth,snowfall_height&models=meteoswiss_icon_seamless&timezone=Europe%2FZurich
+polling_url: "https://app-prod-ws.meteoswiss-app.ch/v3/forecast?plz={{ user_location }}00&graph_startLowResolution=true&warning=true\r\nhttps://api.open-meteo.com/v1/forecast?latitude={{ latitude }}&longitude={{ longitude }}&current=snow_depth,snowfall_height&models=meteoswiss_icon_seamless&timezone=Europe%2FZurich"
 polling_headers: ''
 polling_body: ''
 id: 571900
