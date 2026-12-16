@@ -44,4 +44,4 @@ custom_fields:
   - Italiano: it
   default: en
 name: MeteoSwiss
-refresh_interval: 30
+refresh_interval: 15
