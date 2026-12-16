@@ -48,5 +48,5 @@ custom_fields:
   - Italiano: it
   default: en
 name: MeteoSwiss
-description:
+description: ''
 refresh_interval: 15
