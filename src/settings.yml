@@ -7,9 +7,7 @@ polling_verb: get
 framework_version: 2.3.7
 serverless_language: ''
 refresh_interval_floor: ''
-polling_url: |-
-  https://app-prod-ws.meteoswiss-app.ch/v3/forecast?plz={{ user_location }}00&graph_startLowResolution=true&warning=true
-  https://measurement-api.slf.ch/public/api/study-plot/station/{{ slf_station }}/measurements?period_in_days=7
+polling_url: "https://app-prod-ws.meteoswiss-app.ch/v3/forecast?plz={{ user_location }}00&graph_startLowResolution=true&warning=true\r\nhttps://measurement-api.slf.ch/public/api/study-plot/station/{{ slf_station }}/measurements?period_in_days=7"
 polling_headers: ''
 polling_body: ''
 id: 571900
@@ -57,6 +55,6 @@ custom_fields:
   - Français: fr
   - Italiano: it
   default: en
-name: MeteoSwiss
+name: Juf Avers
 description: ''
 refresh_interval: 15
