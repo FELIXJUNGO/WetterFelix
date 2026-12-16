@@ -47,6 +47,6 @@ custom_fields:
   - Français: fr
   - Italiano: it
   default: en
-name: MeteoSwiss
+name: WetterFelix
 description: ''
-refresh_interval: 15
+refresh_interval: 60
